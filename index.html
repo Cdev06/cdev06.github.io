@@ -4,13 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Devdip Chavda | Personal Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --black: #090909;
+  --gold: #c9a66d;
+  --light-gold: #e0c99e;
+  --cream: #f3eee6;
+  --muted: #b9b0a5;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -22,222 +32,268 @@ html {
 }
 
 body {
-  background: #080808;
-  color: #eee5d8;
+  background: var(--black);
+  color: var(--cream);
   font-family: 'Allura', cursive;
-  font-size: 23px;
+  font-weight: 400;
   overflow-x: hidden;
 }
 
-:root {
-  --gold: #d1ad75;
-  --soft-gold: #a98b5c;
-  --white: #f5eee4;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 20%,
-    rgba(183,139,73,.09),
-    transparent 55%
-  );
-  z-index: -1;
-}
+/* NAVIGATION */
 
 nav {
+  min-height: 85px;
+  padding: 15px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 8%;
-  border-bottom: 1px solid rgba(209,173,117,.22);
+  border-bottom: 1px solid rgba(201,166,109,.2);
 }
 
 .logo {
-  font-family: 'Great Vibes', cursive;
-  font-size: 38px;
+  font-family: 'Allura', cursive;
   color: var(--gold);
+  font-size: 36px;
 }
 
-nav div:last-child {
+.nav-links {
   display: flex;
-  gap: 22px;
+  gap: 30px;
 }
 
-nav a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 23px;
+.nav-links a {
+  font-size: 25px;
+  color: var(--cream);
   transition: .3s;
 }
 
-nav a:hover {
+.nav-links a:hover {
   color: var(--gold);
 }
 
+/* HERO */
+
 .hero {
-  min-height: 88vh;
+  min-height: 90vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 65px;
-  padding: 65px 9%;
+  align-items: center;
+  gap: 75px;
+  padding: 75px 10%;
 }
 
 .photo-frame {
-  padding: 9px;
-  border: 1px solid var(--soft-gold);
-  box-shadow: 0 0 40px rgba(209,173,117,.08);
+  width: 340px;
+  height: 450px;
+  padding: 8px;
+  border: 1px solid var(--gold);
+  flex-shrink: 0;
+  box-shadow: 0 15px 60px rgba(201,166,109,.08);
 }
 
-.hero img {
-  display: block;
-  width: 310px;
-  height: 420px;
+.photo-frame img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  filter: grayscale(12%);
+  object-position: center 35%;
+  display: block;
+  filter: brightness(.9) contrast(1.04);
 }
 
-.intro {
-  max-width: 550px;
+.hero-content {
+  max-width: 560px;
 }
 
 .eyebrow {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: 24px;
-}
-
-h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(65px, 10vw, 105px);
-  font-weight: normal;
-  line-height: 1.2;
-  color: var(--gold);
-  margin: 15px 0;
-}
-
-h2 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 60px;
-  font-weight: normal;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 20px;
 }
 
-p {
-  font-size: 28px;
-  line-height: 1.5;
-  color: #c9bda9;
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1;
+  font-weight: 300;
+  color: var(--cream);
+}
+
+.hero h1 span {
+  display: block;
+  font-family: 'Allura', cursive;
+  font-size: clamp(65px, 9vw, 100px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.hero-content p {
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--muted);
+  margin-top: 22px;
 }
 
 .button {
   display: inline-block;
-  margin-top: 28px;
-  padding: 10px 30px;
+  margin-top: 35px;
+  padding: 12px 35px;
   border: 1px solid var(--gold);
   color: var(--gold);
-  text-decoration: none;
-  border-radius: 30px;
-  font-size: 25px;
+  font-size: 27px;
   transition: .3s;
 }
 
 .button:hover {
   background: var(--gold);
-  color: #080808;
+  color: var(--black);
 }
 
+/* SECTIONS */
+
 section {
-  padding: 90px 12%;
-  border-top: 1px solid rgba(209,173,117,.17);
+  padding: 100px 10%;
+  border-top: 1px solid rgba(201,166,109,.17);
   text-align: center;
 }
 
 .section-label {
-  color: var(--soft-gold);
-  font-size: 25px;
-  margin-bottom: 10px;
-}
-
-.section-content {
-  max-width: 750px;
-  margin: auto;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 30px;
-}
-
-.skills span {
-  border: 1px solid rgba(209,173,117,.5);
-  padding: 7px 23px;
-  border-radius: 30px;
-  color: #dfc69e;
-  font-size: 25px;
-}
-
-.contact a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
   color: var(--gold);
-  text-decoration: none;
+  margin-bottom: 18px;
 }
+
+section h2 {
+  font-family: 'Allura', cursive;
+  font-size: 76px;
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.section-text {
+  max-width: 760px;
+  margin: auto;
+  font-size: 31px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* INTERESTS */
+
+.interests {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  max-width: 850px;
+  margin: 35px auto 0;
+}
+
+.interests span {
+  padding: 7px 25px;
+  border: 1px solid rgba(201,166,109,.5);
+  border-radius: 40px;
+  color: var(--light-gold);
+  font-size: 27px;
+}
+
+/* CONTACT */
+
+.contact-details {
+  margin-top: 25px;
+  font-size: 30px;
+  color: var(--light-gold);
+}
+
+/* FOOTER */
 
 footer {
   padding: 35px 15px;
   text-align: center;
-  border-top: 1px solid rgba(209,173,117,.2);
-  color: var(--soft-gold);
-  font-size: 25px;
+  border-top: 1px solid rgba(201,166,109,.2);
+  color: var(--gold);
+  font-size: 27px;
 }
 
-@media(max-width: 700px) {
+/* MOBILE */
+
+@media(max-width: 750px) {
+
   nav {
-    padding: 18px 5%;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    padding: 15px 5%;
   }
 
-  nav div:last-child {
-    gap: 18px;
+  .logo {
+    font-size: 35px;
   }
 
-  nav a {
-    font-size: 20px;
+  .nav-links {
+    gap: 24px;
+  }
+
+  .nav-links a {
+    font-size: 23px;
   }
 
   .hero {
+    min-height: auto;
     flex-direction: column;
+    gap: 45px;
+    padding: 45px 7% 80px;
     text-align: center;
-    gap: 35px;
-    padding: 55px 7%;
   }
 
-  .hero img {
-    width: min(280px, 75vw);
-    height: 360px;
+  .photo-frame {
+    width: min(100%, 340px);
+    height: 420px;
   }
 
-  h1 {
-    font-size: 75px;
+  .hero-content {
+    width: 100%;
   }
 
-  h2 {
-    font-size: 52px;
+  .hero h1 {
+    font-size: 55px;
   }
 
-  p {
-    font-size: 25px;
+  .hero h1 span {
+    font-size: clamp(55px, 12vw, 82px);
+    white-space: normal;
+  }
+
+  .hero-content p {
+    font-size: 28px;
   }
 
   section {
-    padding: 65px 7%;
+    padding: 75px 7%;
+  }
+
+  section h2 {
+    font-size: 68px;
+  }
+
+  .section-text {
+    font-size: 28px;
+  }
+
+  .interests {
+    gap: 12px;
   }
 }
 </style>
@@ -245,76 +301,111 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
   <div class="logo">Devdip Chavda</div>
-  <div>
+
+  <div class="nav-links">
     <a href="#about">About</a>
-    <a href="#skills">Interests</a>
+    <a href="#interests">Interests</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero">
+
   <div class="photo-frame">
-    <img src="profile.jpg" alt="Devdip Chavda">
+    <img src="profile.jpg" alt="Portrait of Devdip Chavda">
   </div>
 
-  <div class="intro">
-    <div class="eyebrow">A little world of my own</div>
-    <h1>I'm Devdip Chavda</h1>
+  <div class="hero-content">
+
+    <div class="eyebrow">Welcome to my world</div>
+
+    <h1>
+      Hello, I'm
+      <span>Devdip Chavda</span>
+    </h1>
+
     <p>
-      A dreamer with a curious mind, a love for creativity
-      and a passion for discovering beautiful possibilities.
-      Believing that the finest things in life are created
-      with patience, purpose and imagination.
+      An IT student with a curious mind, a passion
+      for creativity and a love for discovering
+      new possibilities. A believer in simplicity,
+      meaningful moments and timeless elegance.
     </p>
-    <a href="#about" class="button">Discover My Story</a>
+
+    <a href="#about" class="button">
+      Discover More
+    </a>
+
   </div>
 </header>
 
+<!-- ABOUT -->
+
 <section id="about">
+
   <div class="section-label">A little about me</div>
+
   <h2>My Story</h2>
-  <div class="section-content">
-    <p>
-      Every day is a new page, every experience a lesson.
-      I enjoy exploring technology, learning new things
-      and finding inspiration in the little details of life.
-      My journey is still unfolding, and the best chapters
-      are yet to come.
-    </p>
-  </div>
+
+  <p class="section-text">
+    Every day is a new chapter, every experience
+    a lesson and every dream a reason to keep
+    moving forward. I enjoy technology, creativity
+    and discovering inspiration in the little
+    details of life.
+  </p>
+
 </section>
 
-<section id="skills">
-  <div class="section-label">Things that inspire me</div>
+<!-- INTERESTS -->
+
+<section id="interests">
+
+  <div class="section-label">Things I love</div>
+
   <h2>My Interests</h2>
-  <div class="skills">
+
+  <div class="interests">
     <span>Technology</span>
     <span>Creativity</span>
-    <span>Web Design</span>
-    <span>Learning</span>
     <span>Photography</span>
+    <span>Web Design</span>
     <span>Exploration</span>
+    <span>Learning</span>
   </div>
+
 </section>
+
+<!-- CONTACT -->
 
 <section id="contact">
-  <div class="section-label">Let's make a connection</div>
+
+  <div class="section-label">Let's connect</div>
+
   <h2>Get in Touch</h2>
-  <div class="section-content">
-    <p>
-      Beautiful conversations often begin with a simple hello.
-      Feel free to reach out and say hello.
-    </p>
-    <a class="button" href="mailto:your-email@example.com">
-      Write to Me
+
+  <p class="section-text">
+    Every beautiful connection begins with a
+    simple hello. I'd love to hear from you.
+  </p>
+
+  <div class="contact-details">
+    <a href="mailto:your-email@example.com">
+      Write me a letter
     </a>
   </div>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-  Written with passion · Devdip Chavda · © 2026
+  With love & elegance · Devdip Chavda · 2026
 </footer>
 
 </body>
