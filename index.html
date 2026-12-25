@@ -26,13 +26,23 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none
 @keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
 .btn:active{background:#c59a6d;color:#0b0a09;transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
+h1{background:linear-gradient(100deg,#a9805a 30%,#fff0c9 50%,#a9805a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#f4cd72;transform-origin:left;transform:scaleX(0);z-index:10}
+#word{color:#f4cd72}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:rgba(197,154,109,.08);border:1px solid #c59a6d;border-radius:30px;color:#e8dccb;font:inherit;padding:8px 18px;transition:.3s}
+.chips button:hover,.chips button:active{box-shadow:0 0 22px #f4cd72;transform:translateY(-4px)}
+section{transition:opacity .9s,transform .9s}
+section.hide{opacity:0;transform:translateY(40px)}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
 </style></head><body>
-<nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
+<div id="bar"></div><nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
 <header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
-<div class="intro"><h1>Devdip<br>Chavda</h1><p>IT student building creative websites.</p><a class="btn" href="#work">See my work</a></div></header>
+<div class="intro"><h1>Devdip<br>Chavda</h1><p>IT student who loves <span id="word">creativity</span>.</p><a class="btn" href="#work">See my work</a></div></header>
 <section id="about"><h2>My story</h2><p>Every day is a new chapter, every experience a lesson and every dream a reason to keep moving forward. I enjoy technology, creativity and discovering inspiration in the little details of life.</p></section>
 <section id="work"><h2>My work</h2><p>This portfolio, a starry website with interactive golden sparkles.</p><a class="btn" href="https://github.com/Cdev06/cdev06.github.io">View code</a></section>
-<section id="interests"><h2>My interests</h2><p>Technology, creativity, photography, web design, exploration and learning.</p></section>
+<section id="interests"><h2>My interests</h2><div class="chips"><button>Technology</button><button>Creativity</button><button>Photography</button><button>Web design</button><button>Exploration</button><button>Learning</button></div></section>
 <section id="contact"><h2>Get in touch</h2><p>Every beautiful connection begins with a simple hello. I’d love to hear from you.</p><a class="btn" href="mailto:your-email@example.com">Write me a letter</a></section>
 <script>
 (() => {
@@ -102,6 +112,12 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none
       }
     }
     f.globalAlpha = 1;
+    if (finger) {
+      f.strokeStyle = 'rgba(244,205,114,.45)'; f.lineWidth = .7;
+      for (const q of stars) if (Math.hypot(q.x - finger.x, q.y - finger.y) < 110) {
+        f.beginPath(); f.moveTo(finger.x, finger.y); f.lineTo(q.x, q.y); f.stroke();
+      }
+    }
     rings = rings.filter(g => g.life > 0);
     for (const p of sparks) {
       p.x += p.vx; p.y += p.vy; p.vy += .06; p.a += .08; p.life -= .018;
@@ -115,5 +131,22 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script>
+var finger = null;
+const point = e => { const p = e.touches ? e.touches[0] : e; finger = {x: p.clientX, y: p.clientY}; };
+['pointerdown', 'pointermove', 'touchmove'].forEach(n => addEventListener(n, point, {passive: true}));
+['pointerup', 'touchend'].forEach(n => addEventListener(n, () => finger = null));
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('bar').style.transform = `scaleX(${max ? scrollY / max : 0})`;
+}, {passive: true});
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const words = ['creativity', 'technology', 'photography', 'web design'];
+  let i = 0;
+  setInterval(() => document.getElementById('word').textContent = words[++i % words.length], 2200);
+  const seen = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) e.target.classList.remove('hide'); }));
+  document.querySelectorAll('section').forEach(el => { el.classList.add('hide'); seen.observe(el); });
+}
 </script>
 </body></html>
