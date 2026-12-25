@@ -22,12 +22,16 @@ header{justify-content:center;padding-left:50%}
 .photo{inset:0 50% 0 0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 h1{font-size:clamp(70px,8vw,130px)}
 }
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(197,154,109,.22),transparent 35%),radial-gradient(circle at 75% 65%,rgba(120,60,110,.28),transparent 38%),radial-gradient(circle at 60% 20%,rgba(40,70,120,.22),transparent 32%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
+.btn:active{background:#c59a6d;color:#0b0a09;transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 </style></head><body>
 <nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
 <header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
 <div class="intro"><h1>Devdip<br>Chavda</h1><p>IT student building creative websites.</p><a class="btn" href="#work">See my work</a></div></header>
 <section id="about"><h2>My story</h2><p>Every day is a new chapter, every experience a lesson and every dream a reason to keep moving forward. I enjoy technology, creativity and discovering inspiration in the little details of life.</p></section>
-<section id="work"><h2>My work</h2><p>This portfolio, a space-themed website with interactive golden stars.</p><a class="btn" href="https://github.com/Cdev06/cdev06.github.io">View code</a></section>
+<section id="work"><h2>My work</h2><p>This portfolio, a starry website with interactive golden sparkles.</p><a class="btn" href="https://github.com/Cdev06/cdev06.github.io">View code</a></section>
 <section id="interests"><h2>My interests</h2><p>Technology, creativity, photography, web design, exploration and learning.</p></section>
 <section id="contact"><h2>Get in touch</h2><p>Every beautiful connection begins with a simple hello. I’d love to hear from you.</p><a class="btn" href="mailto:your-email@example.com">Write me a letter</a></section>
 <script>
@@ -42,11 +46,7 @@ h1{font-size:clamp(70px,8vw,130px)}
   const back = layer(-1), front = layer(9999);
   const b = back.getContext('2d'), f = front.getContext('2d');
   const rand = (a, z) => a + Math.random() * (z - a);
-  let W, H, R, stars, disk, sparks = [], meteor = null;
-
-  // Optional real photograph: upload blackhole.jpg next to index.html
-  const photo = new Image();
-  photo.src = 'blackhole.jpg';
+  let W, H, stars, sparks = [], rings = [], meteor = null;
 
   function resize() {
     const d = Math.min(devicePixelRatio || 1, 3);
@@ -55,62 +55,8 @@ h1{font-size:clamp(70px,8vw,130px)}
       c.width = W * d; c.height = H * d;
       c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
     }
-    R = Math.min(W, H) * 0.08;
     stars = Array.from({length: Math.min(450, W * H / 2500)}, () =>
       ({x: rand(0, W), y: rand(0, H), r: rand(.2, 1.4), p: rand(0, 6.3), s: rand(.5, 2)}));
-    disk = Array.from({length: 1100}, () => {
-      const k = Math.pow(Math.random(), 1.8);
-      return {d: 1.35 + k * 2.4, a: rand(0, 6.3), k, len: rand(.08, .3)};
-    });
-  }
-
-  // Half of the tilted accretion disk (far side or near side)
-  function ring(t, front_) {
-    for (const p of disk) {
-      const a = (p.a + t * 1.6 / Math.pow(p.d, 1.5)) % (Math.PI * 2);
-      if ((a < Math.PI) !== front_) continue;
-      const boost = 1 - .55 * Math.cos(a); // approaching side looks brighter
-      b.strokeStyle = `hsla(${44 - p.k * 28},100%,${85 - p.k * 45}%,${(1 - p.k) * .5 * boost})`;
-      b.lineWidth = 1.4;
-      b.beginPath();
-      b.ellipse(0, 0, p.d * R, p.d * R * .22, 0, a, a + p.len);
-      b.stroke();
-    }
-  }
-
-  function hole(t) {
-    b.save();
-    b.translate(W * .8, H * .84);
-    if (photo.complete && photo.naturalWidth) {
-      const s = R * 6, h = s * photo.naturalHeight / photo.naturalWidth;
-      b.globalCompositeOperation = 'lighter';
-      b.drawImage(photo, -s / 2, -h / 2, s, h);
-      b.restore();
-      return;
-    }
-    b.rotate(-.18);
-    const glow = b.createRadialGradient(0, 0, R, 0, 0, R * 3);
-    glow.addColorStop(0, 'rgba(255,150,50,.25)');
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    b.fillStyle = glow;
-    b.fillRect(-R * 3, -R * 3, R * 6, R * 6);
-    b.globalCompositeOperation = 'lighter';
-    ring(t, false);
-    // light bent over and under the shadow
-    b.shadowColor = '#ff9a2e'; b.shadowBlur = 25;
-    for (let i = 0; i < 7; i++) {
-      b.strokeStyle = `rgba(255,${200 - i * 18},${120 - i * 14},${.55 - i * .07})`;
-      b.lineWidth = 3;
-      b.beginPath(); b.arc(0, 0, R * (1.08 + i * .06), Math.PI, Math.PI * 2); b.stroke();
-    }
-    b.globalCompositeOperation = 'source-over';
-    b.fillStyle = '#000';
-    b.beginPath(); b.arc(0, 0, R, 0, 7); b.fill();
-    b.strokeStyle = '#ffe2ae'; b.lineWidth = 1.5; b.stroke();
-    b.shadowBlur = 0;
-    b.globalCompositeOperation = 'lighter';
-    ring(t, true);
-    b.restore();
   }
 
   function star(x, y, r, angle, alpha) {
@@ -128,7 +74,7 @@ h1{font-size:clamp(70px,8vw,130px)}
     for (let i = 0; i < n && sparks.length < 250; i++)
       sparks.push({x, y, vx: rand(-2.5, 2.5), vy: rand(-3, 1.5), r: rand(3, 8), a: rand(0, 6), life: 1});
   }
-  addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 18));
+  addEventListener('pointerdown', e => { burst(e.clientX, e.clientY, 22); rings.push({x: e.clientX, y: e.clientY, life: 1}); });
   addEventListener('pointermove', e => burst(e.clientX, e.clientY, 2));
   addEventListener('touchmove', e => burst(e.touches[0].clientX, e.touches[0].clientY, 2), {passive: true});
 
@@ -139,7 +85,6 @@ h1{font-size:clamp(70px,8vw,130px)}
       b.fillStyle = `rgba(255,248,230,${.55 + .45 * Math.sin(t * s.s + s.p)})`;
       b.beginPath(); b.arc(s.x, s.y, s.r, 0, 7); b.fill();
     }
-    hole(calm ? 0 : t);
     if (!calm && !meteor && Math.random() < .006) meteor = {x: rand(0, W), y: rand(0, H * .5), life: 1};
     if (meteor) {
       const m = meteor;
@@ -149,6 +94,15 @@ h1{font-size:clamp(70px,8vw,130px)}
       if (m.life <= 0) meteor = null;
     }
     f.clearRect(0, 0, W, H);
+    for (const g of rings) {
+      g.life -= .02;
+      f.globalAlpha = Math.max(g.life, 0); f.strokeStyle = '#f4cd72'; f.lineWidth = 1.5;
+      for (const k of [90, 55]) {
+        f.beginPath(); f.arc(g.x, g.y, Math.max(0, (1 - g.life) * k), 0, 7); f.stroke();
+      }
+    }
+    f.globalAlpha = 1;
+    rings = rings.filter(g => g.life > 0);
     for (const p of sparks) {
       p.x += p.vx; p.y += p.vy; p.vy += .06; p.a += .08; p.life -= .018;
       if (p.life > 0) star(p.x, p.y, p.r * p.life, p.a, p.life);
