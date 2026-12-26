@@ -2,40 +2,45 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devdip Chavda | Personal Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:#0b0a09;scroll-behavior:smooth}
-body{color:#e8dccb;font:300 16px/1.7 Poppins,sans-serif}
-a{color:#c59a6d;text-decoration:none}
-nav{position:absolute;top:0;left:7%;right:7%;z-index:2;display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid #c59a6d;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+html{background:#05010f;scroll-behavior:smooth}
+body{color:#e6f7ff;font:300 16px/1.7 Poppins,sans-serif}
+a{color:#00f0ff;text-decoration:none}
+nav{position:absolute;top:0;left:7%;right:7%;z-index:2;display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid #00f0ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
 header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 7% 9vh}
-.photo{position:absolute;inset:0 0 25% 0;background:url(profile.jpg) center top/cover;filter:grayscale(1) brightness(.6);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.photo{position:absolute;inset:0 0 25% 0;background:url(profile.jpg) center top/cover;filter:saturate(1.2) brightness(.75);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .intro{position:relative}
-h1,h2{font-family:"Cormorant Garamond",serif;font-weight:400;color:#c59a6d;line-height:1}
-h1{font-size:clamp(56px,17vw,112px);text-transform:uppercase;margin-bottom:18px}
-h2{font-size:42px;margin-bottom:16px}
-.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid #c59a6d;letter-spacing:3px;text-transform:uppercase;font-size:14px}
+h1,h2{font-family:Orbitron,sans-serif;font-weight:400;color:#00f0ff;line-height:1}
+h1{font-size:clamp(38px,12vw,80px);text-transform:uppercase;margin-bottom:18px}
+h2{font-size:28px;margin-bottom:16px}
+.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid #00f0ff;letter-spacing:3px;text-transform:uppercase;font-size:14px}
 section{padding:72px 7%;max-width:700px;text-shadow:0 1px 8px #000}
 @media(min-width:800px){
 header{justify-content:center;padding-left:50%}
 .photo{inset:0 50% 0 0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
-h1{font-size:clamp(70px,8vw,130px)}
+h1{font-size:clamp(52px,5.5vw,90px)}
 }
 body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(0,200,210,.22),transparent 35%),radial-gradient(circle at 75% 65%,rgba(190,40,160,.3),transparent 38%),radial-gradient(circle at 60% 20%,rgba(70,60,220,.28),transparent 32%);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
-.btn:active{background:#c59a6d;color:#0b0a09;transform:scale(.95)}
+.btn:active{background:#00f0ff;color:#05010f;transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
-h1{background:linear-gradient(100deg,#a9805a 30%,#fff0c9 50%,#a9805a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+h1{background:linear-gradient(100deg,#00f0ff 30%,#ff2bd6 50%,#00f0ff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#f4cd72;transform-origin:left;transform:scaleX(0);z-index:10}
-#word{color:#f4cd72}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#ff2bd6;transform-origin:left;transform:scaleX(0);z-index:10}
+#word{color:#ff2bd6}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{background:rgba(197,154,109,.08);border:1px solid #c59a6d;border-radius:30px;color:#e8dccb;font:inherit;padding:8px 18px;transition:.3s}
-.chips button:hover,.chips button:active{box-shadow:0 0 22px #f4cd72;transform:translateY(-4px)}
+.chips button{background:rgba(0,240,255,.08);border:1px solid #00f0ff;border-radius:30px;color:#e6f7ff;font:inherit;padding:8px 18px;transition:.3s}
+.chips button:hover,.chips button:active{box-shadow:0 0 22px #ff2bd6;transform:translateY(-4px)}
 section{transition:opacity .9s,transform .9s}
 section.hide{opacity:0;transform:translateY(40px)}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
+h2{text-shadow:0 0 12px #00f0ff}
+.btn{box-shadow:0 0 14px #00f0ff,inset 0 0 14px rgba(0,240,255,.4);border-radius:4px}
+body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;z-index:-2;pointer-events:none;background:linear-gradient(#ff2bd6 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,#ff2bd6 2px,transparent 2px) 0 0/48px 48px;opacity:.35;transform:perspective(300px) rotateX(60deg);transform-origin:bottom;animation:grid 1.2s linear infinite}
+@keyframes grid{to{background-position:0 48px,0 0}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
 </style></head><body>
 <div id="bar"></div><nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
 <header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
@@ -69,13 +74,13 @@ section.hide{opacity:0;transform:translateY(40px)}
   function swirl(x, y, n, force) {
     for (let i = 0; i < n && dots.length < 320; i++) {
       const a = rand(0, 6.3), v = rand(1, force);
-      dots.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: hue + rand(-40, 70), life: 1});
+      dots.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: Math.floor(rand(0, 10)), life: 1});
     }
   }
   addEventListener('pointerdown', e => {
     touch = {x: e.clientX, y: e.clientY};
     swirl(e.clientX, e.clientY, 70, 8);
-    waves.push({...touch, h: hue, life: 1});
+    waves.push({...touch, h: Math.random() < .5 ? 185 : 312, life: 1});
     if (!calm) warp = 1;
   }, {passive: true});
   const move = e => {
@@ -104,22 +109,27 @@ section.hide{opacity:0;transform:translateY(40px)}
     f.globalCompositeOperation = 'destination-out';
     f.fillStyle = 'rgba(0,0,0,.14)'; f.fillRect(0, 0, W, H);
     f.globalCompositeOperation = 'lighter';
+    // electric bolts from the finger
+    if (touch) for (let i = 0; i < 5; i++) {
+      const a = rand(0, 6.3), len = rand(50, 140);
+      f.strokeStyle = f.shadowColor = i % 2 ? '#ff2bd6' : '#00f0ff';
+      f.shadowBlur = 16; f.lineWidth = 1.8;
+      f.beginPath(); f.moveTo(touch.x, touch.y);
+      for (let k = 1; k <= 6; k++)
+        f.lineTo(touch.x + Math.cos(a) * len * k / 6 + rand(-12, 12), touch.y + Math.sin(a) * len * k / 6 + rand(-12, 12));
+      f.stroke();
+    }
+    f.shadowBlur = 0;
     for (const p of dots) {
-      const x = p.x, y = p.y;
-      if (touch) {
-        const dx = touch.x - x, dy = touch.y - y, d = Math.hypot(dx, dy) + 20;
-        p.vx += (dx - dy) / d * .35; p.vy += (dy + dx) / d * .35;
-      }
-      p.vx *= .96; p.vy *= .96; p.x += p.vx; p.y += p.vy; p.life -= .012;
-      f.strokeStyle = `hsla(${p.h},100%,65%,${Math.max(p.life, 0)})`;
-      f.lineWidth = 2.5 * Math.max(p.life, .1); f.lineCap = 'round';
-      f.beginPath(); f.moveTo(x, y); f.lineTo(p.x, p.y); f.stroke();
+      p.x += p.vx; p.y += p.vy; p.life -= .025;
+      f.fillStyle = `hsla(${p.h % 2 ? 185 : 312},100%,60%,${Math.max(p.life, 0)})`;
+      f.fillRect(p.x, p.y, 5 * p.life, 5 * p.life);
     }
     dots = dots.filter(p => p.life > 0);
     for (const w of waves) {
       w.life -= .025;
       f.strokeStyle = `hsla(${w.h},100%,70%,${Math.max(w.life, 0)})`; f.lineWidth = 6 * Math.max(w.life, 0);
-      f.beginPath(); f.arc(w.x, w.y, (1 - w.life) * 220, 0, 7); f.stroke();
+      f.beginPath(); f.arc(w.x, w.y, (1 - w.life) * 220, 0, 6.3); f.stroke();
     }
     waves = waves.filter(w => w.life > 0);
     requestAnimationFrame(frame);
