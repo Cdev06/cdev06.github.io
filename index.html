@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:#02030a;scroll-behavior:smooth}
+html{background:#000;scroll-behavior:smooth}
 body{color:#e6f7ff;font:300 16px/1.7 Poppins,sans-serif}
 a{color:#9fc4ff;text-decoration:none}
 nav{position:absolute;top:0;left:7%;right:7%;z-index:2;display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid #9fc4ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
@@ -24,7 +24,7 @@ h1{font-size:clamp(52px,5.5vw,90px)}
 }
 body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(30,90,160,.28),transparent 35%),radial-gradient(circle at 75% 65%,rgba(90,50,140,.24),transparent 38%),radial-gradient(circle at 60% 20%,rgba(20,50,110,.3),transparent 32%);animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
-.btn:active{background:#9fc4ff;color:#02030a;transform:scale(.95)}
+.btn:active{background:#9fc4ff;color:#000;transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 h1{background:linear-gradient(100deg,#9fc4ff 30%,#dce9ff 50%,#9fc4ff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
@@ -38,6 +38,7 @@ section.hide{opacity:0;transform:translateY(40px)}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
 h2{text-shadow:0 0 12px #9fc4ff}
 .btn{box-shadow:0 0 14px #9fc4ff,inset 0 0 14px rgba(159,196,255,.4);border-radius:4px}
+body::before{display:none}
 </style></head><body>
 <div id="bar"></div><nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
 <header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
@@ -66,7 +67,7 @@ h2{text-shadow:0 0 12px #9fc4ff}
       c.width = W * d; c.height = H * d;
       c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
     }
-    stars = Array.from({length: 420}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: Math.pow(Math.random(), 3) * 1.6 + .25, p: rand(0, 6)}));
+    stars = Array.from({length: 1000}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: Math.pow(Math.random(), 4) * .9 + .2, p: rand(0, 6)}));
   }
   function swirl(x, y, n, force) {
     for (let i = 0; i < n && dots.length < 320; i++) {
@@ -76,14 +77,12 @@ h2{text-shadow:0 0 12px #9fc4ff}
   }
   addEventListener('pointerdown', e => {
     touch = {x: e.clientX, y: e.clientY};
-    swirl(e.clientX, e.clientY, 70, 8);
-    waves.push({...touch, h: 215, life: 1});
-    if (!calm) warp = 1;
+    swirl(e.clientX, e.clientY, 18, 3);
   }, {passive: true});
   const move = e => {
     const p = e.touches ? e.touches[0] : e;
     touch = {x: p.clientX, y: p.clientY};
-    swirl(touch.x, touch.y, 4, 4);
+    swirl(touch.x, touch.y, 2, 1.5);
   };
   addEventListener('touchmove', move, {passive: true});
   addEventListener('pointermove', move);
@@ -97,7 +96,7 @@ h2{text-shadow:0 0 12px #9fc4ff}
       b.strokeStyle = `rgba(225,235,255,${.6 + .4 * Math.sin(ms / 600 + q.p)})`;
       b.lineWidth = q.r * 1.5; b.lineCap = 'round';
       b.beginPath(); b.moveTo(x, y); b.lineTo(x + q.x * warp * .25, y + q.y * warp * .25); b.stroke();
-      if (!calm) q.x += q.r * .04;
+      if (!calm) { q.x += q.r * .25 + .05; q.y += q.r * .08; }
       q.x *= 1 + warp * .06; q.y *= 1 + warp * .06;
       if (Math.abs(q.x) > W / 2 || Math.abs(q.y) > H / 2) { q.x = rand(-W / 2, W / 2); q.y = rand(-H / 2, H / 2); }
     }
@@ -107,16 +106,11 @@ h2{text-shadow:0 0 12px #9fc4ff}
     f.globalCompositeOperation = 'destination-out';
     f.fillStyle = 'rgba(0,0,0,.14)'; f.fillRect(0, 0, W, H);
     f.globalCompositeOperation = 'lighter';
-    if (touch) {
-      const g = f.createRadialGradient(touch.x, touch.y, 0, touch.x, touch.y, 70);
-      g.addColorStop(0, 'rgba(190,215,255,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      f.fillStyle = g; f.fillRect(touch.x - 70, touch.y - 70, 140, 140);
-    }
     f.shadowBlur = 0;
     for (const p of dots) {
       p.x += p.vx; p.y += p.vy; p.life -= .025;
       f.fillStyle = `rgba(220,233,255,${Math.max(p.life, 0)})`;
-      f.beginPath(); f.arc(p.x, p.y, 2 * Math.max(p.life, 0), 0, 6.3); f.fill();
+      f.beginPath(); f.arc(p.x, p.y, 1.3 * Math.max(p.life, 0), 0, 6.3); f.fill();
     }
     dots = dots.filter(p => p.life > 0);
     for (const w of waves) {
