@@ -1,146 +1,319 @@
+
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devdip Chavda | Personal Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{background:#000;scroll-behavior:smooth}
-body{color:#e6f7ff;font:300 16px/1.7 Poppins,sans-serif}
-a{color:#9fc4ff;text-decoration:none}
-nav{position:absolute;top:0;left:7%;right:7%;z-index:2;display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid #9fc4ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 7% 9vh}
-.photo{position:absolute;inset:0 0 25% 0;background:url(profile.jpg) center top/cover;filter:brightness(.75);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.intro{position:relative}
-h1,h2{font-family:Orbitron,sans-serif;font-weight:400;color:#9fc4ff;line-height:1}
-h1{font-size:clamp(38px,12vw,80px);text-transform:uppercase;margin-bottom:18px}
-h2{font-size:28px;margin-bottom:16px}
-.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid #9fc4ff;letter-spacing:3px;text-transform:uppercase;font-size:14px}
-section{padding:72px 7%;max-width:700px;text-shadow:0 1px 8px #000}
-@media(min-width:800px){
-header{justify-content:center;padding-left:50%}
-.photo{inset:0 50% 0 0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
-h1{font-size:clamp(52px,5.5vw,90px)}
-}
-body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(30,90,160,.28),transparent 35%),radial-gradient(circle at 75% 65%,rgba(90,50,140,.24),transparent 38%),radial-gradient(circle at 60% 20%,rgba(20,50,110,.3),transparent 32%);animation:drift 40s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
-.btn:active{background:#9fc4ff;color:#000;transform:scale(.95)}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
-h1{background:linear-gradient(100deg,#9fc4ff 30%,#dce9ff 50%,#9fc4ff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#dce9ff;transform-origin:left;transform:scaleX(0);z-index:10}
-#word{color:#dce9ff}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{background:rgba(159,196,255,.08);border:1px solid #9fc4ff;border-radius:30px;color:#e6f7ff;font:inherit;padding:8px 18px;transition:.3s}
-.chips button:hover,.chips button:active{box-shadow:0 0 22px #dce9ff;transform:translateY(-4px)}
-section{transition:opacity .9s,transform .9s}
-section.hide{opacity:0;transform:translateY(40px)}
-@media(prefers-reduced-motion:reduce){h1{animation:none}}
-h2{text-shadow:0 0 12px #9fc4ff}
-.btn{box-shadow:0 0 14px #9fc4ff,inset 0 0 14px rgba(159,196,255,.4);border-radius:4px}
-body::before{display:none}
-</style></head><body>
-<div id="bar"></div><nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
-<header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
-<div class="intro"><h1>Devdip<br>Chavda</h1><p>IT student who loves <span id="word">creativity</span>.</p><a class="btn" href="#work">See my work</a></div></header>
-<section id="about"><h2>My story</h2><p>Every day is a new chapter, every experience a lesson and every dream a reason to keep moving forward. I enjoy technology, creativity and discovering inspiration in the little details of life.</p></section>
-<section id="work"><h2>My work</h2><p>This portfolio, an interactive galaxy website that reacts to your touch.</p><a class="btn" href="https://github.com/Cdev06/cdev06.github.io">View code</a></section>
-<section id="interests"><h2>My interests</h2><div class="chips"><button>Technology</button><button>Creativity</button><button>Photography</button><button>Web design</button><button>Exploration</button><button>Learning</button></div></section>
-<section id="contact"><h2>Get in touch</h2><p>Every beautiful connection begins with a simple hello. I’d love to hear from you.</p><a class="btn" href="mailto:your-email@example.com">Write me a letter</a></section>
-<script>
-(() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const layer = z => {
-    const c = document.createElement('canvas');
-    c.style.cssText = `position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:${z}`;
-    document.body.append(c);
-    return c;
-  };
-  const back = layer(-1), front = layer(9);
-  const b = back.getContext('2d'), f = front.getContext('2d');
-  const rand = (a, z) => a + Math.random() * (z - a);
-  let W, H, stars, dots = [], waves = [], warp = 0, hue = 180, touch = null;
-  function resize() {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    for (const c of [back, front]) {
-      c.width = W * d; c.height = H * d;
-      c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
-    }
-    stars = Array.from({length: 1600}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: Math.pow(Math.random(), 4) * .9 + .2, p: rand(0, 6.3), s: rand(400, 1300)}));
-  }
-  function swirl(x, y, n, force) {
-    for (let i = 0; i < n && dots.length < 320; i++) {
-      const a = rand(0, 6.3), v = rand(1, force);
-      dots.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: Math.floor(rand(0, 10)), life: 1});
-    }
-  }
-  addEventListener('pointerdown', e => {
-    touch = {x: e.clientX, y: e.clientY};
-    swirl(e.clientX, e.clientY, 18, 3);
-  }, {passive: true});
-  const move = e => {
-    const p = e.touches ? e.touches[0] : e;
-    touch = {x: p.clientX, y: p.clientY};
-    swirl(touch.x, touch.y, 2, 1.5);
-  };
-  addEventListener('touchmove', move, {passive: true});
-  addEventListener('pointermove', move);
-  ['pointerup', 'touchend', 'touchcancel'].forEach(n => addEventListener(n, () => touch = null));
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
 
-  function frame(ms) {
-    hue = (ms / 25) % 360;
-    b.clearRect(0, 0, W, H);
-    for (const q of stars) {
-      const x = W / 2 + q.x, y = H / 2 + q.y;
-      b.strokeStyle = `rgba(225,235,255,${.55 + .45 * Math.sin((calm ? 0 : ms / q.s) + q.p)})`;
-      b.lineWidth = q.r * 1.5; b.lineCap = 'round';
-      b.beginPath(); b.moveTo(x, y); b.lineTo(x + q.x * warp * .25, y + q.y * warp * .25); b.stroke();
-      if (q.r > .75) {
-        b.fillStyle = `rgba(200,220,255,${.09 + .09 * Math.sin((calm ? 0 : ms / q.s) + q.p)})`;
-        b.beginPath(); b.arc(x, y, q.r * 4, 0, 6.3); b.fill();
-      }
-      if (!calm) { q.x += q.r * .25 + .05; q.y += q.r * .08; }
-      q.x *= 1 + warp * .06; q.y *= 1 + warp * .06;
-      if (Math.abs(q.x) > W / 2 || Math.abs(q.y) > H / 2) { q.x = rand(-W / 2, W / 2); q.y = rand(-H / 2, H / 2); }
-    }
-    warp = warp > .01 ? warp * .95 : 0;
+  <title>Dev Chavda — Personal Portfolio</title>
+  <meta name="description" content="The personal portfolio of Dev Chavda. Creativity, technology and ambition.">
 
-    // fade the old frame so everything leaves a light trail
-    f.globalCompositeOperation = 'destination-out';
-    f.fillStyle = 'rgba(0,0,0,.14)'; f.fillRect(0, 0, W, H);
-    f.globalCompositeOperation = 'lighter';
-    f.shadowBlur = 0;
-    for (const p of dots) {
-      p.x += p.vx; p.y += p.vy; p.life -= .025;
-      f.fillStyle = `rgba(220,233,255,${Math.max(p.life, 0)})`;
-      f.beginPath(); f.arc(p.x, p.y, 1.3 * Math.max(p.life, 0), 0, 6.3); f.fill();
-    }
-    dots = dots.filter(p => p.life > 0);
-    for (const w of waves) {
-      w.life -= .025;
-      f.strokeStyle = `hsla(${w.h},100%,70%,${Math.max(w.life, 0)})`; f.lineWidth = 6 * Math.max(w.life, 0);
-      f.beginPath(); f.arc(w.x, w.y, (1 - w.life) * 220, 0, 6.3); f.stroke();
-    }
-    waves = waves.filter(w => w.life > 0);
-    requestAnimationFrame(frame);
-  }
-  addEventListener('resize', resize);
-  resize();
-  requestAnimationFrame(frame);
-})();
-</script>
-<script>
-addEventListener('scroll', () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  document.getElementById('bar').style.transform = `scaleX(${max ? scrollY / max : 0})`;
-}, {passive: true});
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const words = ['creativity', 'technology', 'photography', 'web design'];
-  let i = 0;
-  setInterval(() => document.getElementById('word').textContent = words[++i % words.length], 2200);
-  const seen = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) e.target.classList.remove('hide'); }));
-  document.querySelectorAll('section').forEach(el => { el.classList.add('hide'); seen.observe(el); });
-}
-</script>
-</body></html>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="loader" id="loader">
+    <span>DC.</span>
+  </div>
+
+  <header class="navbar">
+    <a href="#home" class="logo">DC<span>.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">My Work</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+      <div class="hero-left reveal">
+
+        <div class="availability">
+          <span></span>
+          PERSONAL PORTFOLIO · 2026
+        </div>
+
+        <p class="intro">Hello, I'm</p>
+
+        <h1>
+          DEV<br>
+          <span>CHAVDA</span><i>.</i>
+        </h1>
+
+        <p class="handwriting">Creating my own story.</p>
+
+        <p class="hero-description">
+          An IT student with a passion for creativity,
+          technology and discovering new possibilities.
+          Always learning. Always evolving.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#work" class="gold-button">EXPLORE MY WORLD ↗</a>
+          <a href="#about" class="simple-link">DISCOVER MORE ↓</a>
+        </div>
+
+      </div>
+
+      <div class="hero-right reveal">
+
+        <div class="portrait-frame">
+
+          <!-- Replace with your actual photo URL -->
+          <img
+            src="assets/profile.jpg"
+            alt="Dev Chavda portrait"
+            class="portrait"
+          >
+
+          <div class="portrait-overlay"></div>
+
+          <div class="portrait-label">
+            <span>THE PERSON</span>
+            <span>BEHIND THE VISION.</span>
+          </div>
+
+        </div>
+
+        <div class="portrait-decoration">D.</div>
+
+      </div>
+
+      <div class="hero-footer">
+        <span>BASED IN INDIA</span>
+        <span>CREATIVITY · AMBITION · VISION</span>
+        <a href="#about">SCROLL TO EXPLORE ↓</a>
+      </div>
+
+    </section>
+
+
+    <!-- MARQUEE -->
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>CREATIVITY ✳ AMBITION ✳ TECHNOLOGY ✳ VISION ✳ </span>
+        <span>CREATIVITY ✳ AMBITION ✳ TECHNOLOGY ✳ VISION ✳ </span>
+      </div>
+    </div>
+
+
+    <!-- ABOUT -->
+
+    <section class="about section" id="about">
+
+      <div class="section-number">01 / ABOUT ME</div>
+
+      <div class="about-content">
+
+        <div>
+          <p class="small-gold">A LITTLE INTRODUCTION</p>
+
+          <h2>
+            Not just a name.<br>
+            <span>A story in progress.</span>
+          </h2>
+        </div>
+
+        <div class="about-description">
+          <p>
+            I'm Dev Chavda, an IT student who believes
+            that creativity and technology can create
+            something extraordinary.
+          </p>
+
+          <p>
+            I enjoy exploring new ideas, learning new
+            skills and building experiences that reflect
+            my personality and vision.
+          </p>
+
+          <p>
+            This website is a reflection of my journey,
+            interests and everything I'm working towards.
+          </p>
+
+          <a href="#contact" class="underlined-link">
+            GET TO KNOW ME ↗
+          </a>
+        </div>
+
+      </div>
+
+      <div class="about-bottom">
+        <span>CURIOUS MIND.</span>
+        <span>CREATIVE SOUL.</span>
+        <span>LIMITLESS AMBITION.</span>
+      </div>
+
+    </section>
+
+
+    <!-- WORK -->
+
+    <section class="work section" id="work">
+
+      <div class="section-number">02 / SELECTED WORK</div>
+
+      <div class="work-heading">
+        <h2>Things I've <span>created.</span></h2>
+        <p>Ideas transformed into digital experiences.</p>
+      </div>
+
+      <div class="project-grid">
+
+        <a href="https://cdev06.github.io/" target="_blank" class="project-card project-one">
+          <div class="project-top">
+            <span>01 — WEB DESIGN</span>
+            <span>↗</span>
+          </div>
+
+          <div class="project-bottom">
+            <h3>Personal<br>Portfolio</h3>
+            <p>DESIGN · DEVELOPMENT</p>
+          </div>
+        </a>
+
+        <div class="project-card project-two">
+          <div class="project-top">
+            <span>02 — FUTURE PROJECT</span>
+            <span>↗</span>
+          </div>
+
+          <div class="project-bottom">
+            <h3>Something<br>Beautiful.</h3>
+            <p>COMING SOON</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- INTERESTS -->
+
+    <section class="interests section" id="interests">
+
+      <div class="section-number">03 / MY INTERESTS</div>
+
+      <h2>A few things<br><span>that inspire me.</span></h2>
+
+      <div class="interest-list">
+        <div class="interest-item">
+          <span>01</span>
+          <h3>Technology & Innovation</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="interest-item">
+          <span>02</span>
+          <h3>Creative Design</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="interest-item">
+          <span>03</span>
+          <h3>Photography & Aesthetics</h3>
+          <span>↗</span>
+        </div>
+
+        <div class="interest-item">
+          <span>04</span>
+          <h3>Travel & Exploration</h3>
+          <span>↗</span>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- QUOTE -->
+
+    <section class="quote-section">
+      <p>MY PERSONAL PHILOSOPHY</p>
+
+      <h2>
+        "The goal isn't to be better than everyone else.
+        It's to become better than yesterday."
+      </h2>
+
+      <span>— DEV CHAVDA</span>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact section" id="contact">
+
+      <div class="section-number">04 / GET IN TOUCH</div>
+
+      <p class="small-gold">HAVE SOMETHING IN MIND?</p>
+
+      <h2>
+        Let's create<br>
+        <span>something meaningful.</span>
+      </h2>
+
+      <a href="mailto:YOUR_EMAIL@example.com" class="gold-button contact-button">
+        SAY HELLO ↗
+      </a>
+
+      <div class="social-links">
+
+        <a href="https://www.instagram.com/" target="_blank">
+          INSTAGRAM ↗
+        </a>
+
+        <a href="https://www.linkedin.com/" target="_blank">
+          LINKEDIN ↗
+        </a>
+
+        <a href="https://github.com/cdev06" target="_blank">
+          GITHUB ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <a href="#home" class="logo">DC<span>.</span></a>
+
+    <p>DESIGNED WITH INTENTION. © 2026 DEV CHAVDA.</p>
+
+    <a href="#home">BACK TO TOP ↑</a>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
