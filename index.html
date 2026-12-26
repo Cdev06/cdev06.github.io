@@ -67,7 +67,7 @@ body::before{display:none}
       c.width = W * d; c.height = H * d;
       c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
     }
-    stars = Array.from({length: 1000}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: Math.pow(Math.random(), 4) * .9 + .2, p: rand(0, 6)}));
+    stars = Array.from({length: 1600}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: Math.pow(Math.random(), 4) * .9 + .2, p: rand(0, 6.3), s: rand(400, 1300)}));
   }
   function swirl(x, y, n, force) {
     for (let i = 0; i < n && dots.length < 320; i++) {
@@ -93,9 +93,13 @@ body::before{display:none}
     b.clearRect(0, 0, W, H);
     for (const q of stars) {
       const x = W / 2 + q.x, y = H / 2 + q.y;
-      b.strokeStyle = `rgba(225,235,255,${.6 + .4 * Math.sin(ms / 600 + q.p)})`;
+      b.strokeStyle = `rgba(225,235,255,${.55 + .45 * Math.sin((calm ? 0 : ms / q.s) + q.p)})`;
       b.lineWidth = q.r * 1.5; b.lineCap = 'round';
       b.beginPath(); b.moveTo(x, y); b.lineTo(x + q.x * warp * .25, y + q.y * warp * .25); b.stroke();
+      if (q.r > .75) {
+        b.fillStyle = `rgba(200,220,255,${.09 + .09 * Math.sin((calm ? 0 : ms / q.s) + q.p)})`;
+        b.beginPath(); b.arc(x, y, q.r * 4, 0, 6.3); b.fill();
+      }
       if (!calm) { q.x += q.r * .25 + .05; q.y += q.r * .08; }
       q.x *= 1 + warp * .06; q.y *= 1 + warp * .06;
       if (Math.abs(q.x) > W / 2 || Math.abs(q.y) > H / 2) { q.x = rand(-W / 2, W / 2); q.y = rand(-H / 2, H / 2); }
