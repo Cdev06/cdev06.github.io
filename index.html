@@ -22,7 +22,7 @@ header{justify-content:center;padding-left:50%}
 .photo{inset:0 50% 0 0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 h1{font-size:clamp(70px,8vw,130px)}
 }
-body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(197,154,109,.22),transparent 35%),radial-gradient(circle at 75% 65%,rgba(120,60,110,.28),transparent 38%),radial-gradient(circle at 60% 20%,rgba(40,70,120,.22),transparent 32%);animation:drift 18s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(0,200,210,.22),transparent 35%),radial-gradient(circle at 75% 65%,rgba(190,40,160,.3),transparent 38%),radial-gradient(circle at 60% 20%,rgba(70,60,220,.28),transparent 32%);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
 .btn:active{background:#c59a6d;color:#0b0a09;transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
@@ -41,7 +41,7 @@ section.hide{opacity:0;transform:translateY(40px)}
 <header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
 <div class="intro"><h1>Devdip<br>Chavda</h1><p>IT student who loves <span id="word">creativity</span>.</p><a class="btn" href="#work">See my work</a></div></header>
 <section id="about"><h2>My story</h2><p>Every day is a new chapter, every experience a lesson and every dream a reason to keep moving forward. I enjoy technology, creativity and discovering inspiration in the little details of life.</p></section>
-<section id="work"><h2>My work</h2><p>This portfolio, a starry website with interactive golden sparkles.</p><a class="btn" href="https://github.com/Cdev06/cdev06.github.io">View code</a></section>
+<section id="work"><h2>My work</h2><p>This portfolio, an interactive galaxy website that reacts to your touch.</p><a class="btn" href="https://github.com/Cdev06/cdev06.github.io">View code</a></section>
 <section id="interests"><h2>My interests</h2><div class="chips"><button>Technology</button><button>Creativity</button><button>Photography</button><button>Web design</button><button>Exploration</button><button>Learning</button></div></section>
 <section id="contact"><h2>Get in touch</h2><p>Every beautiful connection begins with a simple hello. I’d love to hear from you.</p><a class="btn" href="mailto:your-email@example.com">Write me a letter</a></section>
 <script>
@@ -53,90 +53,83 @@ section.hide{opacity:0;transform:translateY(40px)}
     document.body.append(c);
     return c;
   };
-  const back = layer(-1), front = layer(9999);
+  const back = layer(-1), front = layer(9);
   const b = back.getContext('2d'), f = front.getContext('2d');
   const rand = (a, z) => a + Math.random() * (z - a);
-  let W, H, stars, sparks = [], rings = [], meteor = null;
-
+  let W, H, stars, dots = [], waves = [], warp = 0, hue = 180, touch = null;
   function resize() {
-    const d = Math.min(devicePixelRatio || 1, 3);
+    const d = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     for (const c of [back, front]) {
       c.width = W * d; c.height = H * d;
       c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
     }
-    stars = Array.from({length: Math.min(450, W * H / 2500)}, () =>
-      ({x: rand(0, W), y: rand(0, H), r: rand(.2, 1.4), p: rand(0, 6.3), s: rand(.5, 2)}));
+    stars = Array.from({length: 260}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: rand(.3, 1.5), p: rand(0, 6)}));
   }
-
-  function star(x, y, r, angle, alpha) {
-    f.save(); f.translate(x, y); f.rotate(angle);
-    f.globalAlpha = alpha; f.fillStyle = '#ffd56b';
-    f.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const q = i % 2 ? r * .45 : r, a = i * Math.PI / 5;
-      f.lineTo(Math.cos(a) * q, Math.sin(a) * q);
+  function swirl(x, y, n, force) {
+    for (let i = 0; i < n && dots.length < 320; i++) {
+      const a = rand(0, 6.3), v = rand(1, force);
+      dots.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: hue + rand(-40, 70), life: 1});
     }
-    f.fill(); f.restore();
   }
-
-  function burst(x, y, n) {
-    for (let i = 0; i < n && sparks.length < 250; i++)
-      sparks.push({x, y, vx: rand(-2.5, 2.5), vy: rand(-3, 1.5), r: rand(3, 8), a: rand(0, 6), life: 1});
-  }
-  addEventListener('pointerdown', e => { burst(e.clientX, e.clientY, 22); rings.push({x: e.clientX, y: e.clientY, life: 1}); });
-  addEventListener('pointermove', e => burst(e.clientX, e.clientY, 2));
-  addEventListener('touchmove', e => burst(e.touches[0].clientX, e.touches[0].clientY, 2), {passive: true});
+  addEventListener('pointerdown', e => {
+    touch = {x: e.clientX, y: e.clientY};
+    swirl(e.clientX, e.clientY, 70, 8);
+    waves.push({...touch, h: hue, life: 1});
+    if (!calm) warp = 1;
+  }, {passive: true});
+  const move = e => {
+    const p = e.touches ? e.touches[0] : e;
+    touch = {x: p.clientX, y: p.clientY};
+    swirl(touch.x, touch.y, 4, 4);
+  };
+  addEventListener('touchmove', move, {passive: true});
+  addEventListener('pointermove', move);
+  ['pointerup', 'touchend', 'touchcancel'].forEach(n => addEventListener(n, () => touch = null));
 
   function frame(ms) {
-    const t = ms / 1000;
+    hue = (ms / 25) % 360;
     b.clearRect(0, 0, W, H);
-    for (const s of stars) {
-      b.fillStyle = `rgba(255,248,230,${.55 + .45 * Math.sin(t * s.s + s.p)})`;
-      b.beginPath(); b.arc(s.x, s.y, s.r, 0, 7); b.fill();
+    for (const q of stars) {
+      const x = W / 2 + q.x, y = H / 2 + q.y;
+      b.strokeStyle = `rgba(225,235,255,${.6 + .4 * Math.sin(ms / 600 + q.p)})`;
+      b.lineWidth = q.r * 1.5; b.lineCap = 'round';
+      b.beginPath(); b.moveTo(x, y); b.lineTo(x + q.x * warp * .25, y + q.y * warp * .25); b.stroke();
+      q.x *= 1 + warp * .06; q.y *= 1 + warp * .06;
+      if (Math.abs(q.x) > W / 2 || Math.abs(q.y) > H / 2) { q.x = rand(-W / 2, W / 2); q.y = rand(-H / 2, H / 2); }
     }
-    if (!calm && !meteor && Math.random() < .006) meteor = {x: rand(0, W), y: rand(0, H * .5), life: 1};
-    if (meteor) {
-      const m = meteor;
-      b.strokeStyle = `rgba(255,225,160,${m.life})`; b.lineWidth = 2;
-      b.beginPath(); b.moveTo(m.x, m.y); b.lineTo(m.x - 90, m.y - 35); b.stroke();
-      m.x += 11; m.y += 4.3; m.life -= .02;
-      if (m.life <= 0) meteor = null;
-    }
-    f.clearRect(0, 0, W, H);
-    for (const g of rings) {
-      g.life -= .02;
-      f.globalAlpha = Math.max(g.life, 0); f.strokeStyle = '#f4cd72'; f.lineWidth = 1.5;
-      for (const k of [90, 55]) {
-        f.beginPath(); f.arc(g.x, g.y, Math.max(0, (1 - g.life) * k), 0, 7); f.stroke();
+    warp = warp > .01 ? warp * .95 : 0;
+
+    // fade the old frame so everything leaves a light trail
+    f.globalCompositeOperation = 'destination-out';
+    f.fillStyle = 'rgba(0,0,0,.14)'; f.fillRect(0, 0, W, H);
+    f.globalCompositeOperation = 'lighter';
+    for (const p of dots) {
+      const x = p.x, y = p.y;
+      if (touch) {
+        const dx = touch.x - x, dy = touch.y - y, d = Math.hypot(dx, dy) + 20;
+        p.vx += (dx - dy) / d * .35; p.vy += (dy + dx) / d * .35;
       }
+      p.vx *= .96; p.vy *= .96; p.x += p.vx; p.y += p.vy; p.life -= .012;
+      f.strokeStyle = `hsla(${p.h},100%,65%,${Math.max(p.life, 0)})`;
+      f.lineWidth = 2.5 * Math.max(p.life, .1); f.lineCap = 'round';
+      f.beginPath(); f.moveTo(x, y); f.lineTo(p.x, p.y); f.stroke();
     }
-    f.globalAlpha = 1;
-    if (finger) {
-      f.strokeStyle = 'rgba(244,205,114,.45)'; f.lineWidth = .7;
-      for (const q of stars) if (Math.hypot(q.x - finger.x, q.y - finger.y) < 110) {
-        f.beginPath(); f.moveTo(finger.x, finger.y); f.lineTo(q.x, q.y); f.stroke();
-      }
+    dots = dots.filter(p => p.life > 0);
+    for (const w of waves) {
+      w.life -= .025;
+      f.strokeStyle = `hsla(${w.h},100%,70%,${Math.max(w.life, 0)})`; f.lineWidth = 6 * Math.max(w.life, 0);
+      f.beginPath(); f.arc(w.x, w.y, (1 - w.life) * 220, 0, 7); f.stroke();
     }
-    rings = rings.filter(g => g.life > 0);
-    for (const p of sparks) {
-      p.x += p.vx; p.y += p.vy; p.vy += .06; p.a += .08; p.life -= .018;
-      if (p.life > 0) star(p.x, p.y, p.r * p.life, p.a, p.life);
-    }
-    sparks = sparks.filter(p => p.life > 0);
+    waves = waves.filter(w => w.life > 0);
     requestAnimationFrame(frame);
   }
-
   addEventListener('resize', resize);
   resize();
   requestAnimationFrame(frame);
 })();
 </script>
 <script>
-var finger = null;
-const point = e => { const p = e.touches ? e.touches[0] : e; finger = {x: p.clientX, y: p.clientY}; };
-['pointerdown', 'pointermove', 'touchmove'].forEach(n => addEventListener(n, point, {passive: true}));
-['pointerup', 'touchend'].forEach(n => addEventListener(n, () => finger = null));
 addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   document.getElementById('bar').style.transform = `scaleX(${max ? scrollY / max : 0})`;
