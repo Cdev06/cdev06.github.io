@@ -5,42 +5,39 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:#05010f;scroll-behavior:smooth}
+html{background:#02030a;scroll-behavior:smooth}
 body{color:#e6f7ff;font:300 16px/1.7 Poppins,sans-serif}
-a{color:#00f0ff;text-decoration:none}
-nav{position:absolute;top:0;left:7%;right:7%;z-index:2;display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid #00f0ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+a{color:#9fc4ff;text-decoration:none}
+nav{position:absolute;top:0;left:7%;right:7%;z-index:2;display:flex;justify-content:space-between;padding:22px 0 14px;border-bottom:1px solid #9fc4ff;font-size:13px;letter-spacing:2px;text-transform:uppercase}
 header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 7% 9vh}
-.photo{position:absolute;inset:0 0 25% 0;background:url(profile.jpg) center top/cover;filter:saturate(1.2) brightness(.75);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.photo{position:absolute;inset:0 0 25% 0;background:url(profile.jpg) center top/cover;filter:brightness(.75);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .intro{position:relative}
-h1,h2{font-family:Orbitron,sans-serif;font-weight:400;color:#00f0ff;line-height:1}
+h1,h2{font-family:Orbitron,sans-serif;font-weight:400;color:#9fc4ff;line-height:1}
 h1{font-size:clamp(38px,12vw,80px);text-transform:uppercase;margin-bottom:18px}
 h2{font-size:28px;margin-bottom:16px}
-.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid #00f0ff;letter-spacing:3px;text-transform:uppercase;font-size:14px}
+.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid #9fc4ff;letter-spacing:3px;text-transform:uppercase;font-size:14px}
 section{padding:72px 7%;max-width:700px;text-shadow:0 1px 8px #000}
 @media(min-width:800px){
 header{justify-content:center;padding-left:50%}
 .photo{inset:0 50% 0 0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
 h1{font-size:clamp(52px,5.5vw,90px)}
 }
-body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(0,200,210,.22),transparent 35%),radial-gradient(circle at 75% 65%,rgba(190,40,160,.3),transparent 38%),radial-gradient(circle at 60% 20%,rgba(70,60,220,.28),transparent 32%);animation:drift 18s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 25% 30%,rgba(30,90,160,.28),transparent 35%),radial-gradient(circle at 75% 65%,rgba(90,50,140,.24),transparent 38%),radial-gradient(circle at 60% 20%,rgba(20,50,110,.3),transparent 32%);animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
-.btn:active{background:#00f0ff;color:#05010f;transform:scale(.95)}
+.btn:active{background:#9fc4ff;color:#02030a;transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
-h1{background:linear-gradient(100deg,#00f0ff 30%,#ff2bd6 50%,#00f0ff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+h1{background:linear-gradient(100deg,#9fc4ff 30%,#dce9ff 50%,#9fc4ff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#ff2bd6;transform-origin:left;transform:scaleX(0);z-index:10}
-#word{color:#ff2bd6}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#dce9ff;transform-origin:left;transform:scaleX(0);z-index:10}
+#word{color:#dce9ff}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{background:rgba(0,240,255,.08);border:1px solid #00f0ff;border-radius:30px;color:#e6f7ff;font:inherit;padding:8px 18px;transition:.3s}
-.chips button:hover,.chips button:active{box-shadow:0 0 22px #ff2bd6;transform:translateY(-4px)}
+.chips button{background:rgba(159,196,255,.08);border:1px solid #9fc4ff;border-radius:30px;color:#e6f7ff;font:inherit;padding:8px 18px;transition:.3s}
+.chips button:hover,.chips button:active{box-shadow:0 0 22px #dce9ff;transform:translateY(-4px)}
 section{transition:opacity .9s,transform .9s}
 section.hide{opacity:0;transform:translateY(40px)}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
-h2{text-shadow:0 0 12px #00f0ff}
-.btn{box-shadow:0 0 14px #00f0ff,inset 0 0 14px rgba(0,240,255,.4);border-radius:4px}
-body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;z-index:-2;pointer-events:none;background:linear-gradient(#ff2bd6 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,#ff2bd6 2px,transparent 2px) 0 0/48px 48px;opacity:.35;transform:perspective(300px) rotateX(60deg);transform-origin:bottom;animation:grid 1.2s linear infinite}
-@keyframes grid{to{background-position:0 48px,0 0}}
-@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+h2{text-shadow:0 0 12px #9fc4ff}
+.btn{box-shadow:0 0 14px #9fc4ff,inset 0 0 14px rgba(159,196,255,.4);border-radius:4px}
 </style></head><body>
 <div id="bar"></div><nav><a href="#about">About</a><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
 <header><div class="photo" role="img" aria-label="Portrait of Devdip Chavda"></div>
@@ -69,7 +66,7 @@ body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;
       c.width = W * d; c.height = H * d;
       c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
     }
-    stars = Array.from({length: 260}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: rand(.3, 1.5), p: rand(0, 6)}));
+    stars = Array.from({length: 420}, () => ({x: rand(-W / 2, W / 2), y: rand(-H / 2, H / 2), r: Math.pow(Math.random(), 3) * 1.6 + .25, p: rand(0, 6)}));
   }
   function swirl(x, y, n, force) {
     for (let i = 0; i < n && dots.length < 320; i++) {
@@ -80,7 +77,7 @@ body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;
   addEventListener('pointerdown', e => {
     touch = {x: e.clientX, y: e.clientY};
     swirl(e.clientX, e.clientY, 70, 8);
-    waves.push({...touch, h: Math.random() < .5 ? 185 : 312, life: 1});
+    waves.push({...touch, h: 215, life: 1});
     if (!calm) warp = 1;
   }, {passive: true});
   const move = e => {
@@ -100,6 +97,7 @@ body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;
       b.strokeStyle = `rgba(225,235,255,${.6 + .4 * Math.sin(ms / 600 + q.p)})`;
       b.lineWidth = q.r * 1.5; b.lineCap = 'round';
       b.beginPath(); b.moveTo(x, y); b.lineTo(x + q.x * warp * .25, y + q.y * warp * .25); b.stroke();
+      if (!calm) q.x += q.r * .04;
       q.x *= 1 + warp * .06; q.y *= 1 + warp * .06;
       if (Math.abs(q.x) > W / 2 || Math.abs(q.y) > H / 2) { q.x = rand(-W / 2, W / 2); q.y = rand(-H / 2, H / 2); }
     }
@@ -109,21 +107,16 @@ body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:45vh;
     f.globalCompositeOperation = 'destination-out';
     f.fillStyle = 'rgba(0,0,0,.14)'; f.fillRect(0, 0, W, H);
     f.globalCompositeOperation = 'lighter';
-    // electric bolts from the finger
-    if (touch) for (let i = 0; i < 5; i++) {
-      const a = rand(0, 6.3), len = rand(50, 140);
-      f.strokeStyle = f.shadowColor = i % 2 ? '#ff2bd6' : '#00f0ff';
-      f.shadowBlur = 16; f.lineWidth = 1.8;
-      f.beginPath(); f.moveTo(touch.x, touch.y);
-      for (let k = 1; k <= 6; k++)
-        f.lineTo(touch.x + Math.cos(a) * len * k / 6 + rand(-12, 12), touch.y + Math.sin(a) * len * k / 6 + rand(-12, 12));
-      f.stroke();
+    if (touch) {
+      const g = f.createRadialGradient(touch.x, touch.y, 0, touch.x, touch.y, 70);
+      g.addColorStop(0, 'rgba(190,215,255,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      f.fillStyle = g; f.fillRect(touch.x - 70, touch.y - 70, 140, 140);
     }
     f.shadowBlur = 0;
     for (const p of dots) {
       p.x += p.vx; p.y += p.vy; p.life -= .025;
-      f.fillStyle = `hsla(${p.h % 2 ? 185 : 312},100%,60%,${Math.max(p.life, 0)})`;
-      f.fillRect(p.x, p.y, 5 * p.life, 5 * p.life);
+      f.fillStyle = `rgba(220,233,255,${Math.max(p.life, 0)})`;
+      f.beginPath(); f.arc(p.x, p.y, 2 * Math.max(p.life, 0), 0, 6.3); f.fill();
     }
     dots = dots.filter(p => p.life > 0);
     for (const w of waves) {
