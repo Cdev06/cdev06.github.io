@@ -1,319 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-
-  <title>Dev Chavda — Personal Portfolio</title>
-  <meta name="description" content="The personal portfolio of Dev Chavda. Creativity, technology and ambition.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devdip Chavda | IT Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fb;--ink:#1c2340;--soft:#4d5675;--accent:#3b4cc0;--card:#fff;--line:#d5daee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141829;--ink:#eef0fa;--soft:#b4bbd8;--accent:#a9b4ff;--card:#1e2338;--line:#333a58;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Karla,system-ui,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:0 24px}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding:20px 0}
+a{color:var(--accent)}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,4rem);margin:.4em 0 .2em}
+h2{margin:0 0 .5em}
+header{text-align:center;padding-bottom:56px}
+header img{width:180px;height:180px;object-fit:cover;border-radius:90px 90px 16px 16px;margin-top:24px}
+header p{color:var(--soft);max-width:34em;margin:0 auto 24px}
+section{border-top:1px solid var(--line);padding:48px 0}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 16px}
+.button{display:inline-block;background:var(--accent);color:var(--bg);padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600}
+footer{padding:32px 0;color:var(--soft);font-size:.9rem;text-align:center}
+</style>
 </head>
-
 <body>
-
-  <div class="loader" id="loader">
-    <span>DC.</span>
-  </div>
-
-  <header class="navbar">
-    <a href="#home" class="logo">DC<span>.</span></a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#work">My Work</a>
-      <a href="#interests">Interests</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-      ☰
-    </button>
-  </header>
-
-  <main>
-
-    <!-- HERO SECTION -->
-
-    <section class="hero" id="home">
-
-      <div class="hero-left reveal">
-
-        <div class="availability">
-          <span></span>
-          PERSONAL PORTFOLIO · 2026
-        </div>
-
-        <p class="intro">Hello, I'm</p>
-
-        <h1>
-          DEV<br>
-          <span>CHAVDA</span><i>.</i>
-        </h1>
-
-        <p class="handwriting">Creating my own story.</p>
-
-        <p class="hero-description">
-          An IT student with a passion for creativity,
-          technology and discovering new possibilities.
-          Always learning. Always evolving.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#work" class="gold-button">EXPLORE MY WORLD ↗</a>
-          <a href="#about" class="simple-link">DISCOVER MORE ↓</a>
-        </div>
-
-      </div>
-
-      <div class="hero-right reveal">
-
-        <div class="portrait-frame">
-
-          <!-- Replace with your actual photo URL -->
-          <img
-            src="assets/profile.jpg"
-            alt="Dev Chavda portrait"
-            class="portrait"
-          >
-
-          <div class="portrait-overlay"></div>
-
-          <div class="portrait-label">
-            <span>THE PERSON</span>
-            <span>BEHIND THE VISION.</span>
-          </div>
-
-        </div>
-
-        <div class="portrait-decoration">D.</div>
-
-      </div>
-
-      <div class="hero-footer">
-        <span>BASED IN INDIA</span>
-        <span>CREATIVITY · AMBITION · VISION</span>
-        <a href="#about">SCROLL TO EXPLORE ↓</a>
-      </div>
-
-    </section>
-
-
-    <!-- MARQUEE -->
-
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>CREATIVITY ✳ AMBITION ✳ TECHNOLOGY ✳ VISION ✳ </span>
-        <span>CREATIVITY ✳ AMBITION ✳ TECHNOLOGY ✳ VISION ✳ </span>
-      </div>
-    </div>
-
-
-    <!-- ABOUT -->
-
-    <section class="about section" id="about">
-
-      <div class="section-number">01 / ABOUT ME</div>
-
-      <div class="about-content">
-
-        <div>
-          <p class="small-gold">A LITTLE INTRODUCTION</p>
-
-          <h2>
-            Not just a name.<br>
-            <span>A story in progress.</span>
-          </h2>
-        </div>
-
-        <div class="about-description">
-          <p>
-            I'm Dev Chavda, an IT student who believes
-            that creativity and technology can create
-            something extraordinary.
-          </p>
-
-          <p>
-            I enjoy exploring new ideas, learning new
-            skills and building experiences that reflect
-            my personality and vision.
-          </p>
-
-          <p>
-            This website is a reflection of my journey,
-            interests and everything I'm working towards.
-          </p>
-
-          <a href="#contact" class="underlined-link">
-            GET TO KNOW ME ↗
-          </a>
-        </div>
-
-      </div>
-
-      <div class="about-bottom">
-        <span>CURIOUS MIND.</span>
-        <span>CREATIVE SOUL.</span>
-        <span>LIMITLESS AMBITION.</span>
-      </div>
-
-    </section>
-
-
-    <!-- WORK -->
-
-    <section class="work section" id="work">
-
-      <div class="section-number">02 / SELECTED WORK</div>
-
-      <div class="work-heading">
-        <h2>Things I've <span>created.</span></h2>
-        <p>Ideas transformed into digital experiences.</p>
-      </div>
-
-      <div class="project-grid">
-
-        <a href="https://cdev06.github.io/" target="_blank" class="project-card project-one">
-          <div class="project-top">
-            <span>01 — WEB DESIGN</span>
-            <span>↗</span>
-          </div>
-
-          <div class="project-bottom">
-            <h3>Personal<br>Portfolio</h3>
-            <p>DESIGN · DEVELOPMENT</p>
-          </div>
-        </a>
-
-        <div class="project-card project-two">
-          <div class="project-top">
-            <span>02 — FUTURE PROJECT</span>
-            <span>↗</span>
-          </div>
-
-          <div class="project-bottom">
-            <h3>Something<br>Beautiful.</h3>
-            <p>COMING SOON</p>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- INTERESTS -->
-
-    <section class="interests section" id="interests">
-
-      <div class="section-number">03 / MY INTERESTS</div>
-
-      <h2>A few things<br><span>that inspire me.</span></h2>
-
-      <div class="interest-list">
-        <div class="interest-item">
-          <span>01</span>
-          <h3>Technology & Innovation</h3>
-          <span>↗</span>
-        </div>
-
-        <div class="interest-item">
-          <span>02</span>
-          <h3>Creative Design</h3>
-          <span>↗</span>
-        </div>
-
-        <div class="interest-item">
-          <span>03</span>
-          <h3>Photography & Aesthetics</h3>
-          <span>↗</span>
-        </div>
-
-        <div class="interest-item">
-          <span>04</span>
-          <h3>Travel & Exploration</h3>
-          <span>↗</span>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- QUOTE -->
-
-    <section class="quote-section">
-      <p>MY PERSONAL PHILOSOPHY</p>
-
-      <h2>
-        "The goal isn't to be better than everyone else.
-        It's to become better than yesterday."
-      </h2>
-
-      <span>— DEV CHAVDA</span>
-    </section>
-
-
-    <!-- CONTACT -->
-
-    <section class="contact section" id="contact">
-
-      <div class="section-number">04 / GET IN TOUCH</div>
-
-      <p class="small-gold">HAVE SOMETHING IN MIND?</p>
-
-      <h2>
-        Let's create<br>
-        <span>something meaningful.</span>
-      </h2>
-
-      <a href="mailto:YOUR_EMAIL@example.com" class="gold-button contact-button">
-        SAY HELLO ↗
-      </a>
-
-      <div class="social-links">
-
-        <a href="https://www.instagram.com/" target="_blank">
-          INSTAGRAM ↗
-        </a>
-
-        <a href="https://www.linkedin.com/" target="_blank">
-          LINKEDIN ↗
-        </a>
-
-        <a href="https://github.com/cdev06" target="_blank">
-          GITHUB ↗
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-
-  <footer>
-
-    <a href="#home" class="logo">DC<span>.</span></a>
-
-    <p>DESIGNED WITH INTENTION. © 2026 DEV CHAVDA.</p>
-
-    <a href="#home">BACK TO TOP ↑</a>
-
-  </footer>
-
-  <script src="script.js"></script>
-
+<div class="wrap">
+<nav><a href="#about">About</a><a href="#interests">Interests</a><a href="#contact">Contact</a></nav>
+<header>
+<img src="profile.jpg" alt="Portrait of Devdip Chavda">
+<h1>Hi, I’m Devdip Chavda</h1>
+<p>I’m an IT student who likes to build, create and learn new things. I believe the best ideas are often the simple ones.</p>
+<a class="button" href="#contact">Get in touch</a>
+</header>
+<section id="about">
+<h2>About me</h2>
+<p>I’m studying IT and I enjoy the place where technology meets creativity. I’m curious about how things work, and I like finding ideas in everyday details. Right now I’m learning, exploring and getting better one step at a time.</p>
+</section>
+<section id="interests">
+<h2>What I enjoy</h2>
+<ul><li>Technology</li><li>Web design</li><li>Photography</li><li>Creativity</li><li>Exploring</li><li>Learning</li></ul>
+</section>
+<section id="contact">
+<h2>Say hello</h2>
+<p>Have a question, an idea or an opportunity? I’d love to hear from you.</p>
+<!-- Replace your-email@example.com with your real email -->
+<a class="button" href="mailto:your-email@example.com">Email me</a>
+</section>
+<footer>© 2026 Devdip Chavda</footer>
+</div>
 </body>
 </html>
